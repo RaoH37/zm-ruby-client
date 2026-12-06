@@ -17,17 +17,17 @@ module Zm
 
       def build_query
         soap_request = SoapRequest::SoapElement.admin(Zm::SoapRequest::SoapAdminConstants::GET_DISTRIBUTION_LIST_MEMBERSHIP_REQUEST)
-        node_account = SoapRequest::SoapElement.create(SoapRequest::SoapConstants::ACCOUNT)
-                                               .add_attribute(SoapRequest::SoapConstants::BY, SoapRequest::SoapConstants::ID)
-                                               .add_content(@parent.id)
-        soap_request.add_node(node_account)
+        node_dl = SoapRequest::SoapElement.create(SoapRequest::SoapConstants::DL)
+                                          .add_attribute(SoapRequest::SoapConstants::BY, SoapRequest::SoapConstants::ID)
+                                          .add_content(@parent.id)
+        soap_request.add_node(node_dl)
         soap_request
       end
 
       private
 
       def build_response
-        collection = make_query.dig(:Body, :GetDistributionListMembershipResponse, :dl) || []
+        collection = make_query.dig(:GetDistributionListMembershipResponse, :dl) || []
         collection.map { |json| DlMembership.new(name: json[:name], id: json[:id], via: json[:via]) }
       end
     end

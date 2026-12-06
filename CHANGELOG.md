@@ -119,6 +119,7 @@
 - [Added]   Resource#cos and Resource#cos=
 - [Added]   Account#reset_to_cos!(cos: effective_cos) and Resource#reset_to_cos! clear (ModifyAccountRequest, ModifyCalendarResourceRequest) the attributes of the account or resource with the same value as the COS, so that they inherit it again, and return their names. They compare the attributes loaded on the object: load it with ldap (applyCos=0)
 - [Added]   Account#effective_cos and Resource#effective_cos return the COS applied by Zimbra: their own COS, else the default COS of their domain, else the "default" COS
+- [Fixed]   DistributionList#memberships always returned an empty list (it read a :Body key already removed by invoke) and sent an account element instead of dl in GetDistributionListMembershipRequest
 
 ## Released [3.1.1]
 
