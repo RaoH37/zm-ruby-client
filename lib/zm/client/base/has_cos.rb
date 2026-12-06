@@ -34,6 +34,7 @@ module Zm
 
             @cos = value
             public_send(setter, value&.id)
+            value
           end
         end
 

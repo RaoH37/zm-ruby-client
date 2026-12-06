@@ -32,8 +32,7 @@ class CosAssignmentTest < ZmTest::UnitTest
     account = find_account(zimbraCOSId: 'cos-a')
     cos = recorded_cos('cos-b')
 
-    account.cos = cos
-
+    assert_same cos, account.public_send(:cos=, cos)
     assert_same cos, account.cos
     assert_equal 'cos-b', account.zimbraCOSId
     assert account.zimbra_attr_changed?(:zimbraCOSId)
@@ -49,10 +48,19 @@ class CosAssignmentTest < ZmTest::UnitTest
     assert account.zimbra_attr_changed?(:zimbraCOSId)
   end
 
-  def test_account_cos_setter_rejects_an_unrecorded_cos_or_another_object
+  def test_account_cos_setter_rejects_an_unrecorded_cos
     account = find_account(zimbraCOSId: 'cos-a')
 
     assert_raises(ArgumentError) { account.cos = @cluster.coses.new }
+    assert_equal 'cos-a', account.zimbraCOSId
+    refute account.zimbra_attr_changed?(:zimbraCOSId)
+  end
+
+  def test_account_cos_setter_rejects_another_object
+    skip 'calls are ill-typed on purpose' if ENV['RBS_TEST_TARGET']
+
+    account = find_account(zimbraCOSId: 'cos-a')
+
     assert_raises(ArgumentError) { account.cos = 'cos-b' }
     assert_equal 'cos-a', account.zimbraCOSId
     refute account.zimbra_attr_changed?(:zimbraCOSId)
