@@ -35,6 +35,10 @@
   (`item_id`) and, for a folder of another mailbox, its mailbox id (`mailbox_id`). Use
   `account.folders.ids.map(&:item_id)` to get the 3.1 strings back (a remote folder id loses its `<mailbox id>:`
   prefix, read it from `mailbox_id`).
+- **`account.folders` forgets its query params after each request.** `view`, `tr`, `visible`, `needGranteeName` and
+  `depth` (set by `where`, `message`, `contact`...) apply to the next request only: `account.folders.message.all`
+  followed by `account.folders.all` now returns every folder, not only the mail folders. Set the params again before
+  each request.
 - **`FoldersBuilder#flatten` takes keyword arguments.** `flatten(folder, collector)` becomes
   `flatten(folder: folder, collector: collector)`. Without `folder:` it builds the tree from the response (`make`)
   instead of reusing the root of a previous `make`.
@@ -88,6 +92,7 @@
 - [Added]   FoldersCollection#all returns a FoldersResponse (an Array) with messages, appointments, contacts, tasks, documents, immutables and by_view
 - [Added]   FoldersCollection#tree returns the root folder with its children (Folder#folders)
 - [Changed] FoldersCollection#ids returns MailboxItemID objects instead of id strings
+- [Changed] FoldersCollection resets its query params (view, tr, visible, needGranteeName, depth) after each request, they no longer apply to the following requests
 - [Added]   MailboxItemID.create parses a remote id ("257" or "<mailbox id>:257")
 - [Changed] FoldersBuilder#flatten takes keyword arguments (folder:, collector:), folder defaults to the tree built by make
 - [Added]   MountPointsCollection#all returns a MountPointsResponse (an Array) with messages, appointments, contacts, tasks, documents and by_view
