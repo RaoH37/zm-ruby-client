@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased [3.2.1]
+
+### [3.2.1]
+
+#### Changes
+
+- [Fixed]   first on the account search collections (messages, contacts, appointments, tasks, documents) no longer keeps a limit of 1 for the following requests of the collection
+
 ## Released [3.2.0]
 
 ### [3.2.0] 2026-12
