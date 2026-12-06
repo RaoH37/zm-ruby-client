@@ -46,6 +46,28 @@ class MessagesTest < ZmTest::UnitTest
     assert_equal 'IDS', @fake.last_request(:SearchRequest).body[:resultMode]
   end
 
+  def test_first_sends_a_limit_of_one
+    @fake.on(:SearchRequest, { SearchResponse: { m: [message_json(1), message_json(2)], more: false } })
+
+    assert_equal '1', @account.messages.first.id
+    assert_equal 1, @fake.last_request(:SearchRequest).body[:limit]
+  end
+
+  def test_first_keeps_the_limit_of_the_next_requests
+    @fake.on(:SearchRequest, { SearchResponse: { m: [message_json(1), message_json(2)], more: false } })
+    messages = @account.messages
+
+    messages.first
+    messages.all
+
+    assert_nil @fake.last_request(:SearchRequest).body[:limit]
+
+    messages.limit(10).first
+    messages.all
+
+    assert_equal 10, @fake.last_request(:SearchRequest).body[:limit]
+  end
+
   private
 
   def message_json(id)

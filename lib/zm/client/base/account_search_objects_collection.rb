@@ -13,6 +13,13 @@ module Zm
           reset_query_params
         end
 
+        def first
+          previous_limit = @limit
+          super
+        ensure
+          @limit = previous_limit
+        end
+
         def find(id)
           rep = @parent.soap_connector.invoke(build_find(id))
           entry = rep[:GetMsgResponse][:m].first
