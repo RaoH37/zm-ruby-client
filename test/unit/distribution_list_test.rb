@@ -63,6 +63,25 @@ class DistributionListTest < ZmTest::UnitTest
     assert_includes @dl.aliases.all, 'alias@domain.tld'
   end
 
+  def test_memberships_reads_the_dls_of_the_distribution_list
+    response = { dl: [{ id: 'parent-id', name: 'parent@domain.tld', via: 'list@domain.tld' }] }
+    @fake.on(:GetDistributionListMembershipRequest, { GetDistributionListMembershipResponse: response })
+
+    memberships = @dl.memberships.all
+
+    expected = [Zm::Client::DlMembership.new(name: 'parent@domain.tld', id: 'parent-id', via: 'list@domain.tld')]
+    assert_equal expected, memberships
+    request = @fake.last_request(:GetDistributionListMembershipRequest)
+    assert_equal({ by: 'id', _content: 'dl-id' }, request.body[:dl])
+    assert_nil request.body[:account]
+  end
+
+  def test_memberships_without_dl_returns_empty_list
+    @fake.on(:GetDistributionListMembershipRequest, { GetDistributionListMembershipResponse: {} })
+
+    assert_empty @dl.memberships.all
+  end
+
   def test_members_add_with_nil_raises_before_any_request
     skip 'calls are ill-typed on purpose' if ENV['RBS_TEST_TARGET']
 
