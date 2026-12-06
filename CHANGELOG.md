@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased [3.2.0]
+## Released [3.2.0]
 
-### [3.2.0]
+### [3.2.0] 2026-12
 
 #### Upgrading from 3.1
 
